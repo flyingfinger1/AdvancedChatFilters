@@ -12,6 +12,7 @@ import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.config.options.ConfigString;
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
+import fi.dy.masa.malilib.gui.wrappers.TextFieldType;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.ConfigButtonOptionList;
@@ -325,6 +326,10 @@ public class GuiFilterEditor extends GuiBase {
         if (conf != null) {
             name.setValue(conf.getStringValue());
         }
+        // addTextField wraps with the shared, mutable TextFieldType.STRING, whose maxLength the wrapper
+        // ratchets DOWN to the smallest field ever wrapped (e.g. a 12-char field elsewhere). Restore it
+        // to this field's capacity so the value is never truncated to a few characters.
+        TextFieldType.STRING.setMaxLength(128);
         this.addTextField(name, null);
         return name;
     }
