@@ -53,8 +53,8 @@ public class WidgetListFilters extends WidgetListBase<Filter, WidgetFilterEntry>
     }
 
     @Override
-    public void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks) {
-        super.drawContents(ctx, mouseX, mouseY, partialTicks);
+    public void drawContents(GuiContext ctx) {
+        super.drawContents(ctx);
     }
 
     @Override
@@ -76,7 +76,7 @@ public class WidgetListFilters extends WidgetListBase<Filter, WidgetFilterEntry>
 
     @Override
     public boolean onKeyTyped(KeyEvent keyEvent) {
-        for (WidgetFilterEntry widget : this.listWidgets) {
+        for (WidgetFilterEntry widget : this.activeListWidgets) {
             if (widget.onKeyTyped(keyEvent)) {
                 return true;
             }

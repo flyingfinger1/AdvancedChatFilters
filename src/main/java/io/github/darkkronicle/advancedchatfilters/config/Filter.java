@@ -256,7 +256,7 @@ public class Filter implements Comparable<Filter> {
     public enum NotifySound implements IConfigOptionListEntry {
         NONE("none", null),
         ARROW_HIT_PLAYER("arrow_hit_player", SoundEvents.ARROW_HIT_PLAYER),
-        ANVIL_BREAK("anvil_break", SoundEvents.ANVIL_BREAK),
+        ANVIL_BREAK("anvil_break", SoundEvents.ANVIL_LAND),
         BEACON_ACTIVATE("beacon_activate", SoundEvents.BEACON_ACTIVATE),
         ELDER_GUARDIAN_CURSE("elder_guardian_curse", SoundEvents.ELDER_GUARDIAN_CURSE),
         ENDERMAN_TELEPORT("enderman_teleport", SoundEvents.ENDERMAN_TELEPORT),
@@ -264,7 +264,7 @@ public class Filter implements Comparable<Filter> {
         BELL("bell_use", SoundEvents.BELL_BLOCK),
         CLICK("button_click", SoundEvents.UI_BUTTON_CLICK.value()),
         HUSK_TO_ZOMBIE("husk_to_zombie", SoundEvents.HUSK_CONVERTED_TO_ZOMBIE),
-        GLASS_BREAK("glass_break", SoundEvents.GLASS_BREAK);
+        GLASS_BREAK("glass_break", SoundEvents.GLASS.breakSound().orElseThrow().value());
 
         public final String configString;
         public final SoundEvent event;

@@ -133,7 +133,9 @@ public class WidgetFilterEntry extends WidgetListEntryBase<Filter> {
     }
 
     @Override
-    public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected) {
+    public void render(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
         // Draw a lighter background for the hovered and the selected entry
         if (selected || this.isMouseOver(mouseX, mouseY)) {
             RenderUtils.drawRect(ctx,
@@ -168,12 +170,14 @@ public class WidgetFilterEntry extends WidgetListEntryBase<Filter> {
 
         this.drawTextFields(ctx, mouseX, mouseY);
 
-        super.render(ctx, mouseX, mouseY, selected);
+        super.render(ctx, selected);
     }
 
     @Override
-    public void postRenderHovered(GuiContext ctx, int mouseX, int mouseY, boolean selected) {
-        super.postRenderHovered(ctx, mouseX, mouseY, selected);
+    public void postRenderHovered(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        super.postRenderHovered(ctx, selected);
 
         if (mouseX >= this.x
                 && mouseX < this.buttonStartX
@@ -292,7 +296,7 @@ public class WidgetFilterEntry extends WidgetListEntryBase<Filter> {
 
     protected void drawTextFields(GuiContext ctx, int mouseX, int mouseY) {
         if (this.num != null) {
-            this.num.draw(ctx, mouseX, mouseY);
+            this.num.draw(ctx);
         }
     }
 }

@@ -61,8 +61,11 @@ public class GuiAdvancedFilterDisabled extends GuiBase {
     }
 
     @Override
-    protected void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks) {
-        super.drawContents(ctx, mouseX, mouseY, partialTicks);
+    protected void drawContents(GuiContext ctx) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        float partialTicks = ctx.partialTicks();
+        super.drawContents(ctx);
         if (this.mc == null) return;
 
         int width = this.mc.getWindow().getGuiScaledWidth();

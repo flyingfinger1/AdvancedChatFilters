@@ -48,10 +48,24 @@ public class TextBuilder {
 
     private void applyStyle(Function<Style, Style> styleSupplier) {
         MutableComponent newText = Component.empty().setStyle(styleSupplier.apply(text.getStyle()));
-        for (Component t : text.toFlatList()) {
+        java.util.List<Component> flat = new java.util.ArrayList<>();
+        flatten(text, Style.EMPTY, flat);
+        for (Component t : flat) {
             newText.append(t.copy().withStyle(styleSupplier.apply(t.getStyle())));
         }
         text = newText;
+    }
+
+    /**
+     * 26.4: {@code MutableComponent#toFlatList} was removed. Flatten the component tree into leaf
+     * components whose style is already resolved against their parents, matching the old behaviour.
+     */
+    private static void flatten(Component component, Style parentStyle, java.util.List<Component> out) {
+        Style resolved = component.getStyle().applyTo(parentStyle);
+        out.add(MutableComponent.create(component.getContents()).setStyle(resolved));
+        for (Component sibling : component.getSiblings()) {
+            flatten(sibling, resolved, out);
+        }
     }
 
     /**

@@ -43,6 +43,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -82,7 +83,7 @@ public class SoundProcessor implements IMatchProcessor, IJsonApplier, IScreenSup
 
             Minecraft.getInstance()
                     .getSoundManager()
-                    .play(SimpleSoundInstance.forUI(event, pitch, volume));
+                    .play(SimpleSoundInstance.forUI(Holder.direct(event), pitch, volume));
             return io.github.darkkronicle.Konstruct.parser.Result.success(new NullObject());
         }
 
@@ -134,7 +135,7 @@ public class SoundProcessor implements IMatchProcessor, IJsonApplier, IScreenSup
                     .getSoundManager()
                     .play(
                             SimpleSoundInstance.forUI(
-                                    getSound().event,
+                                    Holder.direct(getSound().event),
                                     (float) soundPitch.config.getDoubleValue(),
                                     (float) soundVolume.config.getDoubleValue()));
             return Result.PROCESSED;
@@ -189,7 +190,6 @@ public class SoundProcessor implements IMatchProcessor, IJsonApplier, IScreenSup
                             10,
                             ImmutableList.copyOf(Filter.NotifySound.values()),
                             Filter.NotifySound::getDisplayName);
-            this.widgetDropDown.setZLevel(this.widgetDropDown.getHeight() + 100);
             this.setTitle(StringUtils.translate("advancedchatfilters.screen.sound"));
         }
 

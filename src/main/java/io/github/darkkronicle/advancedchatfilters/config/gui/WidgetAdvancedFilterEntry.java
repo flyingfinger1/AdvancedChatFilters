@@ -124,7 +124,9 @@ public class WidgetAdvancedFilterEntry extends WidgetListEntryBase<ScriptFilter>
     }
 
     @Override
-    public void render(GuiContext ctx, int mouseX, int mouseY, boolean selected) {
+    public void render(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
         // Draw a lighter background for the hovered and the selected entry
         if (selected || this.isMouseOver(mouseX, mouseY)) {
             RenderUtils.drawRect(ctx,
@@ -158,7 +160,7 @@ public class WidgetAdvancedFilterEntry extends WidgetListEntryBase<ScriptFilter>
 
         this.drawTextFields(ctx, mouseX, mouseY);
 
-        super.render(ctx, mouseX, mouseY, selected);
+        super.render(ctx, selected);
     }
 
     private static class ButtonListener implements IButtonActionListener {
@@ -258,13 +260,15 @@ public class WidgetAdvancedFilterEntry extends WidgetListEntryBase<ScriptFilter>
 
     protected void drawTextFields(GuiContext ctx, int mouseX, int mouseY) {
         if (this.num != null) {
-            this.num.draw(ctx, mouseX, mouseY);
+            this.num.draw(ctx);
         }
     }
 
     @Override
-    public void postRenderHovered(GuiContext ctx, int mouseX, int mouseY, boolean selected) {
-        super.postRenderHovered(ctx, mouseX, mouseY, selected);
+    public void postRenderHovered(GuiContext ctx, boolean selected) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        super.postRenderHovered(ctx, selected);
 
         List<String> hoverLines;
 

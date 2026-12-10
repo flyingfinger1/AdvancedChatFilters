@@ -82,8 +82,11 @@ public class GuiFilterEditor extends GuiBase {
     }
 
     @Override
-    protected void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks) {
-        super.drawContents(ctx, mouseX, mouseY, partialTicks);
+    protected void drawContents(GuiContext ctx) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        float partialTicks = ctx.partialTicks();
+        super.drawContents(ctx);
         int y = test.getY() + 20;
         int x = 10;
         for (Component t : outputMessage) {
@@ -182,7 +185,6 @@ public class GuiFilterEditor extends GuiBase {
 
         y += this.addLabel(x, y, filter.getReplaceType().config) + 2;
         replaceTypeWidget = new WidgetDropDownList<>(x, y, 100, 20, 200, 10, ImmutableList.copyOf(MatchReplaceRegistry.getInstance().getAll()), MatchReplaceRegistry.MatchReplaceOption::getDisplayName);
-        replaceTypeWidget.setZLevel(replaceTypeWidget.getHeight() + 100);
         replaceTypeWidget.setSelectedEntry((MatchReplaceRegistry.MatchReplaceOption) filter.getReplaceType().config.getOptionListValue());
         this.addWidget(replaceTypeWidget);
         y += stripColors.getHeight() + 4;
@@ -246,7 +248,10 @@ public class GuiFilterEditor extends GuiBase {
         int testWidth = StringUtils.getStringWidth(testText) + 10;
         x = defaultX;
         ButtonGeneric updateTest = new ButtonGeneric(x, y - 1, testWidth, 15, testText);
-        addButton(updateTest, (button, mouseButton) -> updateTestMessage());
+        addButton(updateTest, (button, mouseButton) -> {
+            updateTestMessage();
+            return true;
+        });
         test = addStringConfigButton(defaultX + updateTest.getWidth() + 2, y, windowWidth - (defaultX * 2) - testWidth, 13, null);
         test.setMaxLength(1000);
 

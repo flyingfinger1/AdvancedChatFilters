@@ -51,8 +51,8 @@ public class WidgetListAdvancedFilters
     }
 
     @Override
-    public void drawContents(GuiContext ctx, int mouseX, int mouseY, float partialTicks) {
-        super.drawContents(ctx, mouseX, mouseY, partialTicks);
+    public void drawContents(GuiContext ctx) {
+        super.drawContents(ctx);
     }
 
     @Override
@@ -74,7 +74,7 @@ public class WidgetListAdvancedFilters
 
     @Override
     public boolean onKeyTyped(KeyEvent keyEvent) {
-        for (WidgetAdvancedFilterEntry widget : this.listWidgets) {
+        for (WidgetAdvancedFilterEntry widget : this.activeListWidgets) {
             if (widget.onKeyTyped(keyEvent)) {
                 return true;
             }
