@@ -6,6 +6,7 @@ import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.config.options.ConfigString;
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
+import fi.dy.masa.malilib.gui.wrappers.TextFieldType;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonOnOff;
 import fi.dy.masa.malilib.util.StringUtils;
@@ -168,12 +169,16 @@ public class ToastProcessor implements IMatchProcessor, IScreenSupplier, IJsonAp
             titleField = new GuiTextFieldGeneric(x, y, getWidth(), 20, Minecraft.getInstance().font);
             titleField.setMaxLength(64000);
             titleField.setValue(ToastProcessor.this.title.config.getStringValue());
+            // Restore the shared TextFieldType.STRING maxLength the wrapper ratchets down, else this
+            // field gets clamped to a few characters (e.g. 12). See GuiFilterEditor for details.
+            TextFieldType.STRING.setMaxLength(64000);
             this.addTextField(titleField, null);
             y += 30;
             y += this.addLabel(x, y, description.config) + 1;
             descriptionField = new GuiTextFieldGeneric(x, y, getWidth(), 20, Minecraft.getInstance().font);
             descriptionField.setMaxLength(64000);
             descriptionField.setValue(description.config.getStringValue());
+            TextFieldType.STRING.setMaxLength(64000);
             this.addTextField(descriptionField, null);
         }
 

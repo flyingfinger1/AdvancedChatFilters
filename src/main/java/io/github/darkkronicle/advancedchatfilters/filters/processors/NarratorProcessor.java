@@ -13,6 +13,7 @@ import fi.dy.masa.malilib.config.IConfigBase;
 import fi.dy.masa.malilib.config.options.ConfigString;
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
+import fi.dy.masa.malilib.gui.wrappers.TextFieldType;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
 import fi.dy.masa.malilib.gui.button.IButtonActionListener;
@@ -145,6 +146,9 @@ public class NarratorProcessor implements IMatchProcessor, IScreenSupplier, IJso
                             x, y, getWidth(), 20, Minecraft.getInstance().font);
             textField.setMaxLength(64000);
             textField.setValue(message.config.getStringValue());
+            // Restore the shared TextFieldType.STRING maxLength the wrapper ratchets down, else this
+            // field gets clamped to a few characters (e.g. 12). See GuiFilterEditor for details.
+            TextFieldType.STRING.setMaxLength(64000);
             this.addTextField(textField, null);
         }
 

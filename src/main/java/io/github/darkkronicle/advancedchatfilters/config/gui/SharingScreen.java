@@ -12,6 +12,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
+import fi.dy.masa.malilib.gui.wrappers.TextFieldType;
 import fi.dy.masa.malilib.gui.Message;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
 import fi.dy.masa.malilib.gui.button.ButtonGeneric;
@@ -56,6 +57,12 @@ public class SharingScreen extends GuiBase {
         text.setBordered(true);
         text.setEditable(true);
         text.setFocused(true);
+        // addTextField wraps with the shared, mutable TextFieldType.STRING, whose maxLength the wrapper
+        // ratchets DOWN to the smallest field ever wrapped (e.g. a 12-char field elsewhere) and clamps
+        // THIS field to. That truncated the exported filter JSON (often hundreds of chars) to 12 while
+        // the cursor stayed past the end, so EditBox threw StringIndexOutOfBoundsException and crashed
+        // the client on export/import. Restore STRING to this field's capacity before wrapping.
+        TextFieldType.STRING.setMaxLength(12800);
         this.addTextField(text, null);
         String filterName = ButtonListener.Type.IMPORT_FILTER.getDisplayName();
         int filterWidth = StringUtils.getStringWidth(filterName) + 10;
