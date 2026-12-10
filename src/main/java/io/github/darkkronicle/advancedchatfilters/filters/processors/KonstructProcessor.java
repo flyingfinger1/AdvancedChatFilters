@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import fi.dy.masa.malilib.config.options.ConfigString;
 import fi.dy.masa.malilib.gui.GuiBase;
 import fi.dy.masa.malilib.gui.GuiTextFieldGeneric;
+import fi.dy.masa.malilib.gui.wrappers.TextFieldType;
 import io.github.darkkronicle.Konstruct.NodeException;
 import io.github.darkkronicle.Konstruct.nodes.Node;
 import io.github.darkkronicle.Konstruct.reader.builder.NodeBuilder;
@@ -86,6 +87,9 @@ public class KonstructProcessor implements IMatchProcessor, IJsonApplier, IScree
             text = new GuiTextFieldGeneric(10, 26, Minecraft.getInstance().getWindow().getGuiScaledWidth() - 20, 13, Minecraft.getInstance().font);
             text.setMaxLength(64000);
             text.setValue(processor.content.config.getStringValue());
+            // Restore the shared TextFieldType.STRING maxLength the wrapper ratchets down, else this
+            // field gets clamped to a few characters (e.g. 12). See GuiFilterEditor for details.
+            TextFieldType.STRING.setMaxLength(64000);
             addTextField(text, null);
         }
 
